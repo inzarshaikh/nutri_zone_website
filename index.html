@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriZone - Home with Auto Carousel</title>
+
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #f0fff4, #e8fff1);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR (FROM FOOD PAGE) */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    .navbar .auth-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .navbar .btn {
+      background-color: #ff9f43;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .btn:hover {
+      background-color: #e88c2a;
+      transform: translateY(-2px);
+    }
+
+    .navbar .btn-outline {
+      background-color: transparent;
+      border: 2px solid #1dbf73;
+      color: #1dbf73;
+    }
+
+    .navbar .btn-outline:hover {
+      background-color: #1dbf73;
+      color: white;
+    }
+
+    /* User info when logged in */
+    .user-info {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #1dbf73;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* ✅ Hero Carousel Section */
+    .hero-carousel {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 90vh;
+      object-fit: cover;
+      filter: brightness(75%);
+    }
+
+    .carousel-caption {
+      bottom: 20%;
+    }
+
+    .carousel-caption h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    .carousel-caption p {
+      font-size: 1.5rem;
+      color: #f1f1f1;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    /* Login Modal */
+    .modal-content {
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    }
+
+    .modal-header {
+      background-color: #e6f5ee;
+      border-radius: 15px 15px 0 0;
+      border-bottom: 1px solid #1dbf73;
+    }
+
+    .modal-title {
+      color: #1dbf73;
+      font-weight: bold;
+    }
+
+    .modal-body .form-group label {
+      color: #333;
+      font-weight: 500;
+    }
+
+    .modal-body .form-control {
+      border-radius: 25px;
+      padding: 12px 20px;
+      border: 1px solid #ddd;
+      transition: all 0.3s ease;
+    }
+
+    .modal-body .form-control:focus {
+      border-color: #1dbf73;
+      box-shadow: 0 0 0 0.2rem rgba(29, 191, 115, 0.25);
+    }
+
+    .modal-footer {
+      border-top: 1px solid #eee;
+    }
+
+    .btn-login {
+      background-color: #1dbf73;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 30px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-login:hover {
+      background-color: #17a362;
+      transform: translateY(-2px);
+    }
+
+    .btn-register {
+      background-color: #ff9f43;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 30px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-register:hover {
+      background-color: #e88c2a;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: #333;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+      min-width: 200px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    footer .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      flex-basis: 100%;
+    }
+
+    /* Email hover effect */
+    .section a[href^="mailto:"] {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .section a[href^="mailto:"]:hover {
+      color: #1dbf73;
+      text-decoration: underline;
+    }
+
+    /* Protected content message */
+    .protected-message {
+      display: none;
+      text-align: center;
+      padding: 50px 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      max-width: 600px;
+    }
+
+    .protected-message i {
+      font-size: 60px;
+      color: #ff9f43;
+      margin-bottom: 20px;
+    }
+
+    .protected-message h2 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    .protected-message p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    /* Login Required Overlay */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .login-overlay-content {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY (FROM FOOD PAGE) */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .navbar .auth-buttons {
+        margin-top: 10px;
+      }
+      
+      .carousel-caption h1 {
+        font-size: 2.5rem;
+      }
+      
+      .carousel-caption p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+      
+      .carousel-caption h1 {
+        font-size: 2rem;
+      }
+      
+      .carousel-caption p {
+        font-size: 1rem;
+      }
+      
+      footer {
+        padding: 30px 5%;
+      }
+      
+      footer .section {
+        flex-basis: 100%;
+        margin: 10px 0;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+      
+      .carousel-caption h1 {
+        font-size: 1.5rem;
+      }
+      
+      .carousel-caption p {
+        font-size: 0.9rem;
+      }
+      
+      footer .newsletter input {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ Login Required Overlay -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-overlay-content">
+    <i class="fas fa-lock" style="font-size: 60px; color: #ff9f43; margin-bottom: 20px;"></i>
+    <h2 style="color: #1dbf73;">Login Required</h2>
+    <p>Please log in to access this content. Our premium features are available to registered users only.</p>
+    <button class="btn btn-login" data-toggle="modal" data-target="#loginModal">Login Now</button>
+  </div>
+</div>
+
+<!-- ✅ Navbar Start (USING FOOD PAGE NAVIGATION) -->
+<div class="navbar">
+  <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+  
+  <button class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </button>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="food.html" class="nav-link protected-link">Regional Food</a></li>
+    <li><a href="diet.html" class="nav-link protected-link">Diet Plan</a></li>
+    <li><a href="quiz.html" class="nav-link protected-link">Quiz</a></li>
+    <li><a href="bmi.html" class="nav-link protected-link">BMI</a></li>
+    <li><a href="plans.html" class="nav-link protected-link">Our Plans</a></li>
+    <li><a href="sucess.html" class="nav-link protected-link">Our Success</a></li>
+    <li><a href="food sorter challenge.html" class="nav-link protected-link">Food Challenge</a></li>
+    <li><a href="recipe.html" class="nav-link protected-link">recipes</a></li>
+    <li><a href="healthy life style tracker.html" class="nav-link protected-link">your healthy lifestyle tracker</a></li>
+    <li><a href="contact.html" class="nav-link protected-link">Contact</a></li>
+  </ul>
+  
+  <div class="auth-buttons" id="authButtons">
+    <button class="btn btn-outline" data-toggle="modal" data-target="#loginModal">Login</button>
+    <button class="btn" data-toggle="modal" data-target="#registerModal">Sign Up</button>
+  </div>
+  
+  <div class="user-info" id="userInfo">
+    <div class="user-avatar" id="userAvatar">U</div>
+    <span id="userName">User</span>
+    <button class="btn btn-outline" id="logoutBtn">Logout</button>
+  </div>
+</div>
+<!-- ✅ Navbar End -->
+
+<!-- ✅ Hero Carousel Start -->
+<div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-ride="carousel" data-interval="2300">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="healthyfood.jpg" class="d-block w-100" alt="Healthy Food 1">
+      <div class="carousel-caption">
+        <h1>Welcome to NutriZone</h1>
+        <p>Do you really know what your body needs?</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="thekabab.jpg" class="d-block w-100" alt="Healthy Food 2">
+      <div class="carousel-caption">
+        <h1>Discover Nutrition</h1>
+        <p>Your Guide to Healthy Living</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="bread.jpg" class="d-block w-100" alt="Healthy Food 3">
+      <div class="carousel-caption">
+        <h1>Find Your Perfect Diet</h1>
+        <p>Personalized Diet Plans</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ✅ Hero Carousel End -->
+
+<!-- Protected Content Message -->
+<div class="protected-message" id="protectedMessage">
+  <i class="fas fa-lock"></i>
+  <h2>Content Protected</h2>
+  <p>Please log in to access this content. Our premium features are available to registered users only.</p>
+  <button class="btn btn-login" data-toggle="modal" data-target="#loginModal">Login Now</button>
+</div>
+
+<!-- ✅ Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">Login to NutriZone</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="Enter email" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+          </div>
+          <div class="form-group form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-login">Login</button>
+          </div>
+          <div class="text-center mt-3">
+            <a href="#" class="text-muted">Forgot password?</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="registerModalLabel">Create an Account</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="registerName">Full Name</label>
+            <input type="text" class="form-control" id="registerName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email address</label>
+            <input type="email" class="form-control" id="registerEmail" placeholder="Enter email" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" class="form-control" id="registerPassword" placeholder="Password" required>
+          </div>
+          <div class="form-group">
+            <label for="registerConfirmPassword">Confirm Password</label>
+            <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Confirm Password" required>
+          </div>
+          <div class="form-group form-check">
+            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+            <label class="form-check-label" for="agreeTerms">I agree to the <a href="#">Terms & Conditions</a></label>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-register">Sign Up</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Footer Start -->
+<footer>
+  <div class="section">
+    <h3>NutriZone</h3>
+    <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+    <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+  </div>
+
+  <div class="section">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="index.html" class="footer-link">Home</a></li>
+      <li><a href="food.html" class="footer-link protected-link">Regional Food</a></li>
+      <li><a href="diet.html" class="footer-link protected-link">Diet Plan</a></li>
+      <li><a href="quiz.html" class="footer-link protected-link">Quiz</a></li>
+      <li><a href="bmi.html" class="footer-link protected-link">BMI</a></li>
+      <li><a href="plans.html" class="footer-link protected-link">Our Plans</a></li>
+      <li><a href="sucess.html" class="footer-link protected-link">Our Success</a></li>
+      <li><a href="food sorter challenge.html" class="footer-link protected-link">Food Challenge</a></li>
+      <li><a href="recipe.html" class="footer-link protected-link">recipes</a></li>
+      <li><a href="healthy life style tracker.html" class="footer-link protected-link">your healthy lifestyle tracker</a></li>
+      <li><a href="contact.html" class="footer-link protected-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>Contact Info</h3>
+    <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+    <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+    <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+  </div>
+
+  <div class="section newsletter">
+    <h3>Newsletter</h3>
+    <form onsubmit="return validateEmail()">
+      <input type="email" id="email" placeholder="Email Address" required>
+      <button type="submit"><i class="fas fa-paper-plane"></i></button>
+    </form>
+    <div class="social" style="margin-top:20px;">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <div class="bottom">
+    &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+  </div>
+</footer>
+<!-- ✅ Footer End -->
+
+<!-- ✅ Bootstrap JS & jQuery -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ JavaScript Validation -->
+<script>
+// Check if user is logged in
+function isLoggedIn() {
+  return localStorage.getItem('nutrizoneLoggedIn') === 'true';
+}
+
+// Get user info
+function getUserInfo() {
+  return {
+    name: localStorage.getItem('nutrizoneUserName') || 'User',
+    email: localStorage.getItem('nutrizoneUserEmail') || 'user@example.com'
+  };
+}
+
+// Show login overlay
+function showLoginOverlay() {
+  document.getElementById('loginOverlay').style.display = 'flex';
+}
+
+// Hide login overlay
+function hideLoginOverlay() {
+  document.getElementById('loginOverlay').style.display = 'none';
+}
+
+// Protect all links except Home
+function protectLinks() {
+  // Navigation links
+  const navLinks = document.querySelectorAll('.nav-link.protected-link');
+  navLinks.forEach(link => {
+    link.onclick = function(e) {
+      if (!isLoggedIn()) {
+        e.preventDefault();
+        showLoginOverlay();
+        return false;
+      }
+    };
+  });
+
+  // Footer links
+  const footerLinks = document.querySelectorAll('.footer-link.protected-link');
+  footerLinks.forEach(link => {
+    link.onclick = function(e) {
+      if (!isLoggedIn()) {
+        e.preventDefault();
+        showLoginOverlay();
+        return false;
+      }
+    };
+  });
+}
+
+// Update UI based on login status
+function updateUI() {
+  if (isLoggedIn()) {
+    // User is logged in
+    document.getElementById('authButtons').style.display = 'none';
+    document.getElementById('userInfo').style.display = 'flex';
+    document.getElementById('protectedMessage').style.display = 'none';
+    hideLoginOverlay();
+    
+    const userInfo = getUserInfo();
+    document.getElementById('userName').textContent = userInfo.name;
+    document.getElementById('userAvatar').textContent = userInfo.name.charAt(0).toUpperCase();
+    
+    // Remove protection from links
+    const protectedLinks = document.querySelectorAll('.protected-link');
+    protectedLinks.forEach(link => {
+      link.onclick = null;
+    });
+  } else {
+    // User is not logged in
+    document.getElementById('authButtons').style.display = 'flex';
+    document.getElementById('userInfo').style.display = 'none';
+    
+    // Check if we're on a protected page (not index.html)
+    const currentPage = window.location.pathname.split('/').pop();
+    if (currentPage !== 'index.html' && currentPage !== '') {
+      document.getElementById('protectedMessage').style.display = 'block';
+      document.getElementById('heroCarousel').style.display = 'none';
+      showLoginOverlay();
+    }
+    
+    // Protect all links
+    protectLinks();
+  }
+}
+
+function validateEmail() {
+  const email = document.getElementById('email').value.trim();
+  if (email === "") {
+    alert("Please enter your email address!");
+    return false;
+  }
+  if (!email.includes("@") || !email.includes(".")) {
+    alert("Please enter a valid email address!");
+    return false;
+  }
+  alert("Thank you for subscribing!");
+  return true;
+}
+
+$(document).ready(function(){
+  // Initialize UI
+  updateUI();
+  
+  // Carousel initialization
+  $('#heroCarousel').carousel({
+    interval: 2500,
+    ride: 'carousel',
+    pause: false
+  });
+  
+  // Mobile menu toggle
+  $('.menu-toggle').click(function() {
+    $('.nav-links').toggleClass('active');
+  });
+  
+  // Login form submission
+  $('#loginForm').submit(function(e) {
+    e.preventDefault();
+    const email = $('#loginEmail').val();
+    const password = $('#loginPassword').val();
+    
+    // Simple validation
+    if(email && password) {
+      // In a real application, you would send this data to a server for authentication
+      // For demo purposes, we'll just store in localStorage
+      localStorage.setItem('nutrizoneLoggedIn', 'true');
+      localStorage.setItem('nutrizoneUserEmail', email);
+      localStorage.setItem('nutrizoneUserName', email.split('@')[0]); // Use part of email as name
+      
+      alert('Login successful!');
+      $('#loginModal').modal('hide');
+      updateUI();
+    } else {
+      alert('Please fill in all fields');
+    }
+  });
+  
+  // Register form submission
+  $('#registerForm').submit(function(e) {
+    e.preventDefault();
+    const name = $('#registerName').val();
+    const email = $('#registerEmail').val();
+    const password = $('#registerPassword').val();
+    const confirmPassword = $('#registerConfirmPassword').val();
+    
+    // Simple validation
+    if(!name || !email || !password || !confirmPassword) {
+      alert('Please fill in all fields');
+      return;
+    }
+    
+    if(password !== confirmPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+    
+    if(!document.getElementById('agreeTerms').checked) {
+      alert('Please agree to the Terms & Conditions');
+      return;
+    }
+    
+    // In a real application, you would send this data to a server
+    // For demo purposes, we'll just store in localStorage and log them in
+    localStorage.setItem('nutrizoneLoggedIn', 'true');
+    localStorage.setItem('nutrizoneUserEmail', email);
+    localStorage.setItem('nutrizoneUserName', name);
+    
+    alert('Registration successful! You are now logged in.');
+    $('#registerModal').modal('hide');
+    updateUI();
+  });
+  
+  // Logout functionality
+  $('#logoutBtn').click(function() {
+    localStorage.removeItem('nutrizoneLoggedIn');
+    localStorage.removeItem('nutrizoneUserEmail');
+    localStorage.removeItem('nutrizoneUserName');
+    alert('You have been logged out.');
+    updateUI();
+    
+    // If we're on a protected page, redirect to home
+    const currentPage = window.location.pathname.split('/').pop();
+    if (currentPage !== 'index.html' && currentPage !== '') {
+      window.location.href = 'index.html';
+    }
+  });
+
+  // Close login overlay when clicking outside
+  document.getElementById('loginOverlay').addEventListener('click', function(e) {
+    if (e.target === this) {
+      hideLoginOverlay();
+    }
+  });
+
+  // Close login overlay when login modal is shown
+  $('#loginModal').on('show.bs.modal', function () {
+    hideLoginOverlay();
+  });
+});
+</script>
+
+<!-- ✅ Tidio Chatbot (Blue Color) -->
+<script src="//code.tidio.co/p5vjutwpv9xxkemv3mtacgjc3aldjbcu.js" async></script>
+
+</body>
+</html>

@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NutriZone — Healthy Lifestyle Tracker</title>
+
+  <!-- GSAP for smooth animations, Chart.js for charts (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f0fff4, #e8fff1);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .hero {
+      background: url('food.jpg') no-repeat center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .hero h2 {
+      font-size: 60px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Main content styling to match recipe page */
+    .wrap {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #1dbf73;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 4;
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid #d7f5e5;
+    }
+
+    .large {
+      grid-column: span 8;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    /* Water bottle */
+    .bottle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottle {
+      width: 120px;
+      height: 260px;
+      position: relative;
+    }
+
+    .bottle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #1dbf73, #16995b);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #16995b, #1dbf73);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .mini {
+      background: transparent;
+      border: 1px solid #1dbf73;
+      color: #1dbf73;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .mini:hover {
+      background: #eafff4;
+      transform: translateY(-2px);
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat .label {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .stat .value {
+      font-weight: 700;
+      font-size: 18px;
+      color: #1dbf73;
+    }
+
+    /* Steps */
+    .steps-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .steps-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #e6fff2, #d4ffeb);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .steps-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1dbf73;
+    }
+
+    /* Sleep */
+    .sleep-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ring {
+      width: 120px;
+      height: 120px;
+    }
+
+    /* Mood */
+    .mood-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emoji {
+      font-size: 34px;
+    }
+
+    input[type=range] {
+      width: 100%;
+    }
+
+    /* Chart area */
+    canvas {
+      width: 100% !important;
+      height: 260px !important;
+    }
+
+    /* Footer / save */
+    .small {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .card {
+        grid-column: span 6;
+      }
+      .large {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        grid-column: span 12;
+      }
+    }
+
+    /* little micro-animations */
+    .pulse {
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.02);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: #333;
+      margin-top: 50px;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    footer .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      flex-basis: 100%;
+    }
+
+    /* Input styling */
+    input[type="number"], input[type="range"] {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #d8e8df;
+      background: #fff;
+      color: #333;
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ FIXED NAVBAR -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+    
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="food.html">Regional Food</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="plans.html">Our Plans</a></li>
+      <li><a href="sucess.html">Our Success</a></li>
+      <li><a href="food sorter challenge.html">Food Challenge</a></li>
+      <li><a href="recipe.html">recipes</a></li>
+      <li><a href="healthy life style tracker.html">your healthy lifestyle tracker</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ✅ HERO SECTION -->
+  <div class="hero">
+    <h2>your healthy life style Tracker</h2>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>NutriZone — Healthy Lifestyle Tracker</h1>
+        <div class="subtitle">Interactive daily habit tracker • animated UI • saves to device</div>
+      </div>
+      <div class="small">Made for NutriZone • <span id="today"></span></div>
+    </header>
+
+    <section class="grid">
+      <!-- Water -->
+      <div class="card">
+        <div class="stat">
+          <div>
+            <div class="label">Daily Water Intake</div>
+            <div class="value" id="waterText">0 / 8 glasses</div>
+          </div>
+          <div class="small">Goal: 8 glasses</div>
+        </div>
+
+        <div class="bottle-wrap" style="margin-top:12px">
+          <div class="bottle" aria-hidden="true">
+            <!-- SVG bottle with clipPath controlling fill level -->
+            <svg viewBox="0 0 200 450" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <clipPath id="bottleClip">
+                  <!-- shape: narrow neck then wider body. We will animate a rect inside clipPath to simulate fill -->
+                  <path id="bottleShape" d="M88 10 h24 a8 8 0 0 1 8 8 v32 a4 4 0 0 0 4 4 h4 a10 10 0 0 1 10 10 v300 a30 30 0 0 1 -30 30 h-44 a30 30 0 0 1 -30 -30 v-300 a10 10 0 0 1 10 -10 h4 a4 4 0 0 0 4 -4 v-32 a8 8 0 0 1 8 -8z"/>
+                </clipPath>
+              </defs>
+
+              <g transform="translate(0,0)">
+                <!-- bottle outline -->
+                <path d="M88 10 h24 a8 8 0 0 1 8 8 v32 a4 4 0 0 0 4 4 h4 a10 10 0 0 1 10 10 v300 a30 30 0 0 1 -30 30 h-44 a30 30 0 0 1 -30 -30 v-300 a10 10 0 0 1 10 -10 h4 a4 4 0 0 0 4 -4 v-32 a8 8 0 0 1 8 -8z" fill="none" stroke="#c2f0d4" stroke-width="3"/>
+
+                <!-- water fill group clipped to bottle shape -->
+                <g clip-path="url(#bottleClip)">
+                  <rect id="waterFill" x="0" y="450" width="200" height="450" fill="url(#wgrad)" />
+                </g>
+
+                <defs>
+                  <linearGradient id="wgrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#1dbf73" />
+                    <stop offset="100%" stop-color="#16995b" />
+                  </linearGradient>
+                </defs>
+
+              </g>
+            </svg>
+          </div>
+
+          <div class="controls">
+            <button id="addGlass">+1 Glass</button>
+            <button id="undo" class="mini">Undo</button>
+            <button id="resetWater" class="mini">Reset</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="small">Tip: Tap <strong>+1 Glass</strong> each time you drink. Bottle fills with smooth animation.</div>
+      </div>
+
+      <!-- Steps -->
+      <div class="card">
+        <div class="stat">
+          <div>
+            <div class="label">Steps Today</div>
+            <div class="value" id="stepsText">0 steps</div>
+          </div>
+          <div class="small">Daily goal: 8000</div>
+        </div>
+
+        <div class="steps-display" style="margin-top:12px">
+          <div class="steps-circle pulse" id="stepsCircle">
+            <div class="steps-value" id="stepsValue">0</div>
+          </div>
+
+          <div style="width:100%;display:flex;gap:8px;margin-top:10px">
+            <button id="addSteps">+500</button>
+            <button id="addSteps1k" class="mini">+1000</button>
+            <button id="resetSteps" class="mini">Reset</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px" class="small">You can also type exact steps below:</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="manualSteps" type="number" placeholder="enter steps" style="flex:1;padding:8px;border-radius:10px;border:1px solid #d8e8df;background:#fff;color:#333" />
+          <button id="setSteps" class="mini">Set</button>
+        </div>
+      </div>
+
+      <!-- Sleep -->
+      <div class="card">
+        <div class="stat">
+          <div>
+            <div class="label">Sleep (hours)</div>
+            <div class="value" id="sleepText">0 hrs</div>
+          </div>
+          <div class="small">Recommended: 7-9 hrs</div>
+        </div>
+
+        <div class="sleep-wrap" style="margin-top:12px">
+          <svg class="ring" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#1dbf73"/>
+                <stop offset="100%" stop-color="#16995b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="44" stroke="#e6f5ee" stroke-width="12" fill="none" />
+            <circle id="sleepArc" cx="60" cy="60" r="44" stroke="url(#g1)" stroke-width="12" fill="none" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 999" />
+            <text id="sleepLabel" x="60" y="66" font-size="18" text-anchor="middle" fill="#1dbf73">0h</text>
+          </svg>
+
+          <div style="width:100%;display:flex;gap:8px">
+            <input id="sleepInput" type="range" min="0" max="12" step="0.5" value="0" />
+            <button id="saveSleep" class="mini">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood -->
+      <div class="card">
+        <div class="stat">
+          <div>
+            <div class="label">Mood</div>
+            <div class="value" id="moodLabel">Neutral</div>
+          </div>
+          <div class="small">Slide to choose</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="mood-row">
+            <div class="emoji" id="moodEmoji">😐</div>
+            <input id="moodRange" type="range" min="1" max="5" value="3" />
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button id="saveMood">Save Mood</button>
+            <button id="resetMood" class="mini">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart / Weekly trends -->
+      <div class="card large">
+        <div class="stat">
+          <div>
+            <div class="label">Weekly Trends</div>
+            <div class="value">Water • Steps • Sleep</div>
+          </div>
+          <div class="small">Last 7 days</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <canvas id="weeklyChart"></canvas>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button id="addRandom" class="mini">Add sample day</button>
+          <button id="clearHistory" class="mini">Clear history</button>
+          <div style="flex:1;text-align:right;color:#666;font-size:12px">Data saved locally in browser</div>
+        </div>
+      </div>
+
+      <!-- Full width quick summary -->
+      <div class="card full">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <div class="label">Quick Summary</div>
+            <div style="font-weight:800;font-size:18px;margin-top:6px" id="quickSummary">No data yet — start tracking!</div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="exportData">Export JSON</button>
+            <button id="importData" class="mini">Import</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    <div class="section">
+      <h3>NutriZone</h3>
+      <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+      <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+    </div>
+
+    <div class="section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="food.html">Regional Food</a></li>
+        <li><a href="diet.html">Diet Plan</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="bmi.html">BMI</a></li>
+        <li><a href="plans.html">Our Plans</a></li>
+        <li><a href="sucess.html">Our Success</a></li>
+        <li><a href="food sorter challenge.html">Food Challenge</a></li>
+        <li><a href="recipe.html">recipes</a></li>
+        <li><a href="healthy life style tracker.html">healthy life style tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact Info</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+    </div>
+
+    <div class="section newsletter">
+      <h3>Newsletter</h3>
+      <form>
+        <input type="email" placeholder="Email Address" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+      <div class="social" style="margin-top:20px;">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="bottom">
+      &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Helper: day label for header
+    document.getElementById('today').textContent = new Date().toLocaleDateString();
+
+    // Local state
+    const state = {
+      water: 0, // glasses out of 8
+      steps: 0,
+      sleep: 0,
+      mood: 3,
+      history: [] // last 7 entries {date,water,steps,sleep,mood}
+    }
+
+    const STORAGE_KEY = 'nutrizone_tracker_v1';
+
+    // Load from localStorage
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        }
+      }catch(e){console.warn('load err',e)}
+    }
+
+    // Save
+    function save(){
+      try{localStorage.setItem(STORAGE_KEY, JSON.stringify(state))}catch(e){console.warn('save err',e)}
+      renderAll();
+    }
+
+    // Initialize
+    load();
+
+    // ---------- WATER ANIM ----------
+    const waterText = document.getElementById('waterText');
+    const waterFill = document.getElementById('waterFill');
+    const addGlass = document.getElementById('addGlass');
+    const undo = document.getElementById('undo');
+    const resetWater = document.getElementById('resetWater');
+
+    function renderWater(){
+      const max = 8;
+      waterText.textContent = `${state.water} / ${max} glasses`;
+      // y starts at 450 (empty) and reduces as fill increases. We'll map 0..8 to 450..(450-360)
+      const minY = 90; // top of fill
+      const height = 450 - minY; // 360
+      const ratio = Math.max(0,Math.min(1,state.water/max));
+      const newY = 450 - ratio * height;
+      gsap.to(waterFill, {duration:0.8, attr:{y: newY}, ease:'power2.out'});
+    }
+
+    addGlass.addEventListener('click', ()=>{
+      if(state.water < 8){
+        state.water += 1;
+        save();
+      }
+    });
+    undo.addEventListener('click', ()=>{ if(state.water>0){state.water -=1; save()} });
+    resetWater.addEventListener('click', ()=>{ state.water = 0; save(); });
+
+    // ---------- STEPS ----------
+    const stepsText = document.getElementById('stepsText');
+    const stepsValue = document.getElementById('stepsValue');
+    const addSteps = document.getElementById('addSteps');
+    const addSteps1k = document.getElementById('addSteps1k');
+    const resetSteps = document.getElementById('resetSteps');
+    const manualSteps = document.getElementById('manualSteps');
+    const setSteps = document.getElementById('setSteps');
+
+    function renderSteps(){
+      stepsText.textContent = `${state.steps} steps`;
+      // animate number
+      gsap.to({}, {duration:0.7, onUpdate: ()=>{ stepsValue.textContent = Math.floor(state.steps) }} )
+      stepsValue.textContent = state.steps;
+    }
+
+    addSteps.addEventListener('click', ()=>{ state.steps += 500; save(); });
+    addSteps1k.addEventListener('click', ()=>{ state.steps += 1000; save(); });
+    resetSteps.addEventListener('click', ()=>{ state.steps = 0; save(); });
+    setSteps.addEventListener('click', ()=>{ const v = parseInt(manualSteps.value)||0; state.steps = v; save(); });
+
+    // ---------- SLEEP ----------
+    const sleepText = document.getElementById('sleepText');
+    const sleepArc = document.getElementById('sleepArc');
+    const sleepLabel = document.getElementById('sleepLabel');
+    const sleepInput = document.getElementById('sleepInput');
+    const saveSleep = document.getElementById('saveSleep');
+
+    function renderSleep(){
+      sleepText.textContent = `${state.sleep} hrs`;
+      sleepLabel.textContent = state.sleep + 'h';
+      const max = 12; // arc fraction
+      const ratio = Math.max(0,Math.min(1, state.sleep / max));
+      const circumference = 2 * Math.PI * 44;
+      const dash = ratio * circumference;
+      sleepArc.style.strokeDasharray = `${dash} ${circumference - dash}`;
+    }
+
+    sleepInput.addEventListener('input', (e)=>{ const v = parseFloat(e.target.value); document.getElementById('sleepLabel').textContent = v + 'h'; });
+    saveSleep.addEventListener('click', ()=>{ state.sleep = parseFloat(sleepInput.value); save(); });
+
+    // ---------- MOOD ----------
+    const moodRange = document.getElementById('moodRange');
+    const moodEmoji = document.getElementById('moodEmoji');
+    const moodLabel = document.getElementById('moodLabel');
+    const saveMood = document.getElementById('saveMood');
+    const resetMood = document.getElementById('resetMood');
+
+    function moodFromValue(v){
+      const map = {
+        1:['Terrible','😫'],
+        2:['Bad','🙁'],
+        3:['Neutral','😐'],
+        4:['Good','🙂'],
+        5:['Great','😄']
+      };
+      return map[v] || map[3];
+    }
+
+    function renderMood(){
+      const [label,emoji] = moodFromValue(state.mood);
+      moodEmoji.textContent = emoji;
+      moodLabel.textContent = label;
+      moodRange.value = state.mood;
+    }
+
+    moodRange.addEventListener('input',(e)=>{ const [label,emoji] = moodFromValue(e.target.value); moodEmoji.textContent = emoji; moodLabel.textContent = label; });
+    saveMood.addEventListener('click', ()=>{ state.mood = parseInt(moodRange.value); save(); });
+    resetMood.addEventListener('click', ()=>{ state.mood = 3; save(); });
+
+    // ---------- HISTORY & CHART ----------
+    const ctx = document.getElementById('weeklyChart').getContext('2d');
+    let chart;
+
+    function buildChart(){
+      const labels = (state.history.length? state.history.map(d=>d.date) : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+      const waterData = state.history.length? state.history.map(d=>d.water) : [0,0,0,0,0,0,0];
+      const stepsData = state.history.length? state.history.map(d=>d.steps) : [0,0,0,0,0,0,0];
+      const sleepData = state.history.length? state.history.map(d=>d.sleep) : [0,0,0,0,0,0,0];
+
+      if(chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Water (glasses)',
+            data: waterData,
+            backgroundColor: '#1dbf73',
+            borderRadius:6
+          },{
+            label: 'Steps',
+            data: stepsData,
+            type:'line',
+            tension:0.3,
+            fill:false,
+            borderColor: '#ff9f43',
+            yAxisID:'y'
+          },{
+            label: 'Sleep (hrs)',
+            data: sleepData,
+            backgroundColor: '#16995b',
+            borderRadius:6
+          }]
+        },
+        options: {
+          responsive:true,
+          maintainAspectRatio:false,
+          interaction:{mode:'index',intersect:false},
+          scales:{
+            x:{stacked:false},
+            y:{position:'left'},
+            y1:{display:false}
+          }
+        }
+      });
+    }
+
+    document.getElementById('addRandom').addEventListener('click', ()=>{
+      // Add sample day using current values or random small variation
+      const d = new Date();
+      const label = d.toLocaleDateString();
+      state.history.push({date:label,water: state.water,steps: state.steps,sleep: state.sleep,mood: state.mood});
+      if(state.history.length>7) state.history.shift();
+      save();
+    });
+    document.getElementById('clearHistory').addEventListener('click', ()=>{ state.history = []; save(); });
+
+    // ---------- Export / Import ----------
+    const exportBtn = document.getElementById('exportData');
+    const importBtn = document.getElementById('importData');
+    const importFile = document.getElementById('importFile');
+
+    exportBtn.addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='nutrizone_tracker.json'; a.click(); URL.revokeObjectURL(url);
+    });
+    importBtn.addEventListener('click', ()=>{ importFile.click(); });
+    importFile.addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if(!f) return;
+      const reader = new FileReader(); reader.onload = function(ev){ try{ const parsed = JSON.parse(ev.target.result); Object.assign(state, parsed); save(); }catch(err){ alert('Invalid JSON') } }
+      reader.readAsText(f);
+    });
+
+    // ---------- Quick summary ----------
+    function renderQuick(){
+      const qs = document.getElementById('quickSummary');
+      qs.textContent = `Water: ${state.water} /8 • Steps: ${state.steps} • Sleep: ${state.sleep}h • Mood: ${moodFromValue(state.mood)[0]}`;
+    }
+
+    // ---------- Render everything ----------
+    function renderAll(){
+      renderWater();
+      renderSteps();
+      renderSleep();
+      renderMood();
+      buildChart();
+      renderQuick();
+    }
+
+    // Initial render on DOM ready
+    window.addEventListener('DOMContentLoaded', ()=>{
+      // If state.history empty — populate sample labels so chart looks good
+      if(!state.history || !state.history.length){
+        // keep empty until user adds
+      }
+      // Set UI inputs
+      sleepInput.value = state.sleep;
+      moodRange.value = state.mood;
+      renderAll();
+
+      // small entrance animations
+      gsap.from('.card', {duration:0.6, y:20, opacity:0, stagger:0.06, ease:'power3.out'});
+    });
+
+    // Save on unload
+    window.addEventListener('beforeunload', ()=>{ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) }catch(e){} });
+
+  </script>
+  <!-- ✅ Chatbot (Optional) -->
+  <script src="//code.tidio.co/p5vjutwpv9xxkemv3mtacgjc3aldjbcu.js" async></script>
+</body>
+</html>

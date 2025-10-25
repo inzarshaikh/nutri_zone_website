@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriZone - Regional Foods</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #f4fff4, #e0ffef);
+      margin: 0;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* ✅ BANNER SECTION LIKE CONTACT PAGE */
+    .banner-section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      margin: 30px 5%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .banner-section img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .banner-section .text-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+    }
+
+    .text-overlay h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .text-overlay p {
+      font-size: 1.2rem;
+    }
+
+    .buttons {
+      text-align: center;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .region-btn {
+      width: 140px;
+      height: 160px;
+      background: white;
+      border: 2px solid #1dbf73;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1dbf73;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .region-btn img {
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    .region-btn:hover {
+      background-color: #1dbf73;
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    .section {
+      padding: 40px 20px;
+    }
+
+    .food-card {
+      display: none;
+      background: #f0fff0;
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 1px solid #c2f0d4;
+    }
+
+    @keyframes rotateIn {
+      0% { opacity: 0; transform: rotateY(90deg) scale(0.8); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+
+    .food-card.show {
+      display: block !important;
+      animation: rotateIn 1s ease;
+    }
+
+    .food-card h4 {
+      color: #1e7e34;
+      font-weight: bold;
+    }
+
+    .food-card ul {
+      padding-left: 20px;
+    }
+
+    .food-card li {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .healthy {
+      color: green;
+    }
+
+    .unhealthy {
+      color: red;
+    }
+
+    .calories {
+      font-weight: bold;
+      color: #555;
+    }
+
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      color: #333;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      flex-basis: 100%;
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ FIXED NAVBAR -->
+<div class="navbar">
+  <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+  
+  <button class="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </button>
+  
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="food.html">Regional Food</a></li>
+    <li><a href="diet.html">Diet Plan</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="bmi.html">BMI</a></li>
+    <li><a href="plans.html">Our Plans</a></li>
+    <li><a href="sucess.html">Our Success</a></li>
+    <li><a href="food sorter challenge.html">Food Challenge</a></li>
+    <li><a href="recipe.html">recipes</a></li>
+    <li><a href="healthy life style tracker.html">your healthy lifestyle tracker</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ✅ MODERN BANNER IMAGE WITH TEXT -->
+<div class="banner-section">
+  <img src="internationalfood.jpg" alt="Regional Food Banner">
+  <div class="text-overlay">
+    <h1>Regional Foods</h1>
+    <p>Eat Smart. Live Healthy — <strong>NutriZone</strong></p>
+  </div>
+</div>
+
+<!-- ✅ REGION BUTTONS -->
+<div class="buttons">
+  <div class="region-btn" onclick="showRegion('pakistan')">
+    <img src="https://flagcdn.com/w80/pk.png" width="40" alt="Pakistan Flag" />
+    <span>Pakistan</span>
+  </div>
+  <div class="region-btn" onclick="showRegion('india')">
+    <img src="https://flagcdn.com/w80/in.png" width="40" alt="India Flag" />
+    <span>India</span>
+  </div>
+  <div class="region-btn" onclick="showRegion('middleeast')">
+    <img src="https://flagcdn.com/w80/sa.png" width="40" alt="Middle East" />
+    <span>Middle East</span>
+  </div>
+  <div class="region-btn" onclick="showRegion('africa')">
+    <img src="https://flagcdn.com/w80/ng.png" width="40" alt="Africa" />
+    <span>Africa</span>
+  </div>
+  <div class="region-btn" onclick="showRegion('asia')">
+    <img src="https://flagcdn.com/w80/th.png" width="40" alt="Southeast Asia" />
+    <span>Southeast Asia</span>
+  </div>
+</div>
+
+<!-- ✅ FOOD CARDS -->
+<div class="section container">
+  <div class="food-card" id="pakistan">
+    <h4>🇵🇰 Pakistan</h4>
+    <ul>
+      <li class="healthy">✔️ Daal & Roti - Rich in protein</li>
+      <li class="healthy">✔️ Rice & Yogurt - Good for digestion | <span class="calories">200 cal</span></li>
+      <li class="unhealthy">❌ Oily Samosas - High in fat & cholesterol | <span class="calories">350 cal</span></li>
+    </ul>
+  </div>
+
+  <div class="food-card" id="india">
+    <h4>🇮🇳 India</h4>
+    <ul>
+      <li class="healthy">✔️ Turmeric Milk - Boosts immunity | <span class="calories">150 cal</span></li>
+      <li class="unhealthy">❌ Fried Pakora - May cause acidity | <span class="calories">300 cal</span></li>
+    </ul>
+  </div>
+
+  <div class="food-card" id="middleeast">
+    <h4>🌍 Middle East</h4>
+    <ul>
+      <li class="healthy">✔️ Hummus & Olive Oil - Heart healthy | <span class="calories">180 cal</span></li>
+      <li class="unhealthy">❌ Processed Shawarma - Too much sodium | <span class="calories">400 cal</span></li>
+    </ul>
+  </div>
+
+  <div class="food-card" id="africa">
+    <h4>🌍 Africa</h4>
+    <ul>
+      <li class="healthy">✔️ Millet & Beans - Rich in iron & protein | <span class="calories">210 cal</span></li>
+      <li class="unhealthy">❌ Sugary Drinks - May lead to diabetes | <span class="calories">220 cal</span></li>
+    </ul>
+  </div>
+
+  <div class="food-card" id="asia">
+    <h4>🌏 Southeast Asia</h4>
+    <ul>
+      <li class="healthy">✔️ Jasmine Rice with Tofu - Light & healthy | <span class="calories">190 cal</span></li>
+      <li class="unhealthy">❌ Instant Noodles - Lacks nutrition | <span class="calories">310 cal</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ✅ FOOTER -->
+<footer>
+  <div class="section">
+    <h3>NutriZone</h3>
+    <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+    <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+  </div>
+
+  <div class="section">
+    <h3>Quick Links</h3>
+    <ul>
+       <li><a href="index.html">Home</a></li>
+        <li><a href="food.html">Regional Food</a></li>
+        <li><a href="diet.html">Diet Plan</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="bmi.html">BMI</a></li>
+        <li><a href="plans.html">Our Plans</a></li>
+        <li><a href="sucess.html">Our Success</a></li>
+        <li><a href="food sorter challenge.html">Food Challenge</a></li>
+        <li><a href="recipe.html">recipes</a></li>
+         <li><a href="healthy life style tracker.html">your healthy lifestyle tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>Contact Info</h3>
+    <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+    <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+    <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+  </div>
+
+  <div class="section newsletter">
+    <h3>Newsletter</h3>
+    <form onsubmit="return validateEmail()">
+      <input type="email" id="email" placeholder="Email Address" required>
+      <button type="submit"><i class="fas fa-paper-plane"></i></button>
+    </form>
+    <div class="social" style="margin-top:20px;">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <div class="bottom">
+    &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+  </div>
+</footer>
+
+<!-- ✅ SCRIPT -->
+<script>
+  function showRegion(regionId) {
+    document.querySelectorAll('.food-card').forEach(card => {
+      card.classList.remove('show');
+      card.style.display = 'none';
+    });
+    const selectedCard = document.getElementById(regionId);
+    selectedCard.classList.add('show');
+    window.scrollTo({ top: selectedCard.offsetTop - 80, behavior: 'smooth' });
+  }
+
+  // Mobile menu toggle functionality
+  document.querySelector('.menu-toggle').addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+
+  // Email validation for newsletter
+  function validateEmail() {
+    const email = document.getElementById('email').value.trim();
+    if (email === "") {
+      alert("Please enter your email address!");
+      return false;
+    }
+    if (!email.includes("@") || !email.includes(".")) {
+      alert("Please enter a valid email address!");
+      return false;
+    }
+    alert("Thank you for subscribing!");
+    return true;
+  }
+</script>
+<!-- ✅ Chatbot (Optional) -->
+<script src="//code.tidio.co/p5vjutwpv9xxkemv3mtacgjc3aldjbcu.js" async></script>
+
+</body>
+</html>

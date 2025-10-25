@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriZone - Contact & Feedback</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f0fff4, #c3ffe2);
+      overflow-x: hidden;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .hero {
+      background: url('contact.jpg') no-repeat center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin-top: 15px;
+      font-size: 24px;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 60px 20px;
+    }
+
+    .contact-box {
+      flex: 1 1 250px;
+      max-width: 280px;
+      background: rgb(201, 233, 201);
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 30px;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .contact-box:hover {
+      transform: rotate(360deg);
+    }
+
+    .main-contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 60px 20px;
+    }
+
+    .form-container,
+    .info-map-container {
+      flex: 1 1 400px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+
+    .form-container:hover,
+    .info-map-container:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input,
+    textarea {
+      padding: 15px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 2px solid #c8e9d3;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #28a745;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+    }
+
+    button {
+      background: linear-gradient(135deg, #28a745, #22b455);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+    }
+
+    .info-map-container iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .info-map-container p {
+      margin: 8px 0;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .info-map-container i {
+      color: #28a745;
+      margin-right: 10px;
+    }
+
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: #333;
+      margin-top: 50px;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    footer .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      flex-basis: 100%;
+    }
+
+    .section a[href^="mailto:"] {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .section a[href^="mailto:"]:hover {
+      color: #1dbf73;
+      text-decoration: underline;
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ FIXED NAVBAR -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+    
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="food.html">Regional Food</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="plans.html">Our Plans</a></li>
+      <li><a href="sucess.html">Our Success</a></li>
+      <li><a href="food sorter challenge.html">Food Challenge</a></li>
+      <li><a href="recipe.html">Recipes</a></li>
+      <li><a href="healthy life style tracker.html">Your Healthy Lifestyle Tracker</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="hero">
+    <h1>Contact Us</h1>
+    <p>Your health, our priority — NutriZone Team</p>
+  </div>
+
+  <div class="contact-container">
+    <div class="contact-box">
+      <i class="fas fa-globe"></i>
+      <h3>Regional Support</h3>
+      <p>Get expert advice tailored to your region and lifestyle.</p>
+    </div>
+    <div class="contact-box">
+      <i class="fas fa-apple-alt"></i>
+      <h3>Diet Consultation</h3>
+      <p>Receive a personalized nutrition plan from our experts.</p>
+    </div>
+    <div class="contact-box">
+      <i class="fas fa-bolt"></i>
+      <h3>Quick Response</h3>
+      <p>Our team will reply within 24 hours.</p>
+    </div>
+    <div class="contact-box">
+      <i class="fas fa-shield-heart"></i>
+      <h3>Verified Information</h3>
+      <p>Science-backed health advice, always.</p>
+    </div>
+  </div>
+
+  <div class="main-contact-section">
+    <div class="form-container">
+      <h2 style="text-align:center; color:#28a745; margin-bottom:20px;">Send Us a Message</h2>
+      <form onsubmit="return showAlert()">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit Message</button>
+      </form>
+    </div>
+    <div class="info-map-container">
+      <iframe src="https://www.google.com/maps?q=Karachi%20Pakistan&output=embed" allowfullscreen></iframe>
+      <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fas fa-envelope"></i> info@nutrizone.com</p>
+    </div>
+  </div>
+
+  <!-- ✅ FOOTER (Unified with Success Stories Page) -->
+  <footer>
+    <div class="section">
+      <h3>NutriZone</h3>
+      <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+      <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+    </div>
+
+    <div class="section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="food.html">Regional Food</a></li>
+        <li><a href="diet.html">Diet Plan</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="bmi.html">BMI</a></li>
+        <li><a href="plans.html"> our Plans</a></li>
+        <li><a href="sucess.html">our succes</a></li>
+        <li><a href="food sorter challenge.html">food challenge</a></li>
+        <li><a href="recipe.html">food challenge</a></li>
+        <li><a href="healthy life style tracker.html">food challenge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact Info</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+    </div>
+
+    <div class="section newsletter">
+      <h3>Newsletter</h3>
+      <form>
+        <input type="email" placeholder="Email Address" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+      <div class="social" style="margin-top:20px;">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="bottom">
+      &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Alert Script for Contact Form
+    function showAlert() {
+      alert("Thank you for contacting us! We will get back to you soon.");
+      return false; // Prevent actual form submission for demo
+    }
+  </script>
+
+  <!-- ✅ BOOTSTRAP JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ✅ Chatbot (Optional) -->
+  <script src="//code.tidio.co/r9oawz8pflmj63kxgthil8ghlslgjfyk.js" async></script>
+
+</body>
+
+</html>
