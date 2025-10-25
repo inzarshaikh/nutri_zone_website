@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriZone - Personalized Quiz</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f0fff4, #e8fff1);
+      overflow-x: hidden;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .hero {
+      background: url('quizhero.jpg') no-repeat center/cover;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-top: 10px;
+    }
+
+    .section {
+      padding: 60px 15px;
+    }
+
+    .section h2 {
+      text-align: center;
+      color: #28a745;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    @keyframes fullRotateZoom {
+      0% {
+        transform: rotateY(360deg) scale(0.5);
+        opacity: 0;
+      }
+
+      100% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .quiz-form {
+      background: linear-gradient(135deg, #f0fff0, #d4ffeb);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid #c2f0d4;
+      max-width: 600px;
+      margin: auto;
+      animation: fullRotateZoom 1.6s ease forwards;
+    }
+
+    .quiz-form label {
+      font-weight: 500;
+      margin-top: 15px;
+      display: block;
+    }
+
+    .quiz-form select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+    }
+
+    .submit-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      margin-top: 20px;
+      display: block;
+      width: 100%;
+    }
+
+    .diet-card {
+      background: linear-gradient(135deg, #f0fff0, #d4ffeb);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid #c2f0d4;
+      animation: fullRotateZoom 1.6s ease forwards;
+      margin-top: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .diet-card h5 {
+      font-size: 1.4rem;
+      color: #1e7e34;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .diet-card ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .diet-card ul li::before {
+      content: "✔️ ";
+      margin-right: 5px;
+    }
+
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: #333;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    footer .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      flex-basis: 100%;
+    }
+
+    .section a[href^="mailto:"] {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .section a[href^="mailto:"]:hover {
+      color: #1dbf73;
+      text-decoration: underline;
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ FIXED NAVBAR -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+    
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="food.html">Regional Food</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="plans.html">Our Plans</a></li>
+      <li><a href="sucess.html">Our Success</a></li>
+      <li><a href="food sorter challenge.html">Food Challenge</a></li>
+      <li><a href="recipe.html">recipes</a></li>
+      <li><a href="healthy life style tracker.html">your healthy lifestyle tracker</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ✅ HERO IMAGE SECTION -->
+  <div class="hero">
+    <h1><i class="fas fa-clipboard-check"></i> Personalized Nutrition Quiz</h1>
+    <p>Find the Perfect Diet Plan for Your Body & Region</p>
+  </div>
+
+
+  <!-- 🧪 QUIZ SECTION -->
+  <section class="section container">
+    <h2>🧪 Tell Us About Yourself</h2>
+    <form class="quiz-form" id="quizForm">
+      <label>🌍 Select Your Region:</label>
+      <select id="region">
+        <option value="Pakistan">Pakistan</option>
+        <option value="India">India</option>
+        <option value="Middle East">Middle East</option>
+        <option value="South Africa">South Africa</option>
+        <option value="South Asia">South Asia</option>
+      </select>
+
+      <label>🥗 Diet Preference:</label>
+      <select id="dietType">
+        <option value="Vegetarian">Vegetarian</option>
+        <option value="Regular">Regular</option>
+      </select>
+
+      <label>🎯 Health Goal:</label>
+      <select id="goal">
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Weight Gain">Weight Gain</option>
+        <option value="Energy Boost">Energy Boost</option>
+        <option value="General Fitness">General Fitness</option>
+      </select>
+
+      <label>🚶 Activity Level:</label>
+      <select id="activity">
+        <option value="Low">Low</option>
+        <option value="Moderate">Moderate</option>
+        <option value="High">High</option>
+      </select>
+
+      <label>📅 Age Group:</label>
+      <select id="age">
+        <option value="Teen">Teen</option>
+        <option value="Adult">Adult</option>
+        <option value="Senior">Senior</option>
+      </select>
+
+      <label>🧍 Body Type:</label>
+      <select id="bodyType">
+        <option value="Slim">Slim</option>
+        <option value="Average">Average</option>
+        <option value="Heavy">Heavy</option>
+      </select>
+
+      <label>🕒 Meal Frequency:</label>
+      <select id="mealFrequency">
+        <option value="2 meals">2 meals</option>
+        <option value="3 meals">3 meals</option>
+        <option value="4 meals">4 meals</option>
+      </select>
+
+      <label>💧 Water Intake:</label>
+      <select id="waterIntake">
+        <option value="Low">Low</option>
+        <option value="Moderate">Moderate</option>
+        <option value="High">High</option>
+      </select>
+
+      <label>😴 Sleep Hours:</label>
+      <select id="sleep">
+        <option value="Less than 5">Less than 5</option>
+        <option value="6-7">6-7</option>
+        <option value="8+">8+</option>
+      </select>
+
+      <label>📉 Medical Condition:</label>
+      <select id="medical">
+        <option value="None">None</option>
+        <option value="Diabetes">Diabetes</option>
+        <option value="Hypertension">Hypertension</option>
+        <option value="Thyroid">Thyroid</option>
+      </select>
+
+      <button type="button" class="submit-btn" onclick="showRecommendation()">Show My Plan</button>
+    </form>
+
+    <div id="result" class="diet-card" style="display:none;"></div>
+  </section>
+
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    <div class="section">
+      <h3>NutriZone</h3>
+      <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+      <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+    </div>
+
+    <div class="section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="food.html">Regional Food</a></li>
+        <li><a href="diet.html">Diet Plan</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="bmi.html">BMI</a></li>
+        <li><a href="plans.html">Our Plans</a></li>
+        <li><a href="sucess.html">Our Success</a></li>
+        <li><a href="food sorter challenge.html">Food Challenge</a></li>
+        <li><a href="recipe.html">recipes</a></li>
+        <li><a href="healthy life style tracker.html">your healthy lifestyle tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact Info</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+    </div>
+
+    <div class="section newsletter">
+      <h3>Newsletter</h3>
+      <form onsubmit="return validateEmail()">
+        <input type="email" id="email" placeholder="Email Address" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+      <div class="social" style="margin-top:20px;">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="bottom">
+      &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+    </div>
+  </footer>
+
+<script>
+  function showRecommendation() {
+    const region = document.getElementById("region").value;
+    const dietType = document.getElementById("dietType").value;
+    const goal = document.getElementById("goal").value;
+    const activity = document.getElementById("activity").value;
+    const age = document.getElementById("age").value;
+    const bodyType = document.getElementById("bodyType").value;
+    const mealFrequency = document.getElementById("mealFrequency").value;
+    const waterIntake = document.getElementById("waterIntake").value;
+    const sleep = document.getElementById("sleep").value;
+    const medical = document.getElementById("medical").value;
+
+    // Simple logic to generate personalized plan (can be replaced with API later)
+    let items = [];
+
+    if (goal === "Weight Loss") {
+      items = ["Green tea + oatmeal", "Grilled chicken + salad", "Fruits + yogurt", "Lentil soup + veggies"];
+    } else if (goal === "Weight Gain") {
+      items = ["Banana smoothie + eggs", "Rice + beef curry", "Nuts + milk", "Paneer curry + paratha"];
+    } else if (goal === "Energy Boost") {
+      items = ["Peanut butter toast", "Quinoa + chicken", "Dry fruits + dates", "Fish + veggies"];
+    } else {
+      items = ["Boiled egg + milk", "Rice + daal", "Chana chat", "Vegetable khichdi"];
+    }
+
+    const labels = ["🍳 Morning", "🍱 Lunch", "🧋 Snack", "🌙 Dinner"];
+    let plan = `<h5>🍽️ Your Personalized Diet Plan</h5><ul>`;
+    for (let i = 0; i < items.length; i++) {
+      plan += `<li>${labels[i]}: ${items[i]}</li>`;
+    }
+    plan += `</ul>`;
+
+    const result = document.getElementById("result");
+    result.innerHTML = plan;
+    result.style.display = "block";
+  }
+
+  // Mobile menu toggle functionality
+  document.querySelector('.menu-toggle').addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.toggle('active');
+  });
+
+  // Email validation for newsletter
+  function validateEmail() {
+    const email = document.getElementById('email').value.trim();
+    if (email === "") {
+      alert("Please enter your email address!");
+      return false;
+    }
+    if (!email.includes("@") || !email.includes(".")) {
+      alert("Please enter a valid email address!");
+      return false;
+    }
+    alert("Thank you for subscribing!");
+    return true;
+  }
+</script>
+
+  <!-- ✅ BOOTSTRAP JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ✅ Chatbot (Optional) -->
+  <script src="//code.tidio.co/p5vjutwpv9xxkemv3mtacgjc3aldjbcu.js" async></script>
+
+</body>
+
+</html>

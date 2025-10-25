@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriZone - Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0fff0, #d4ffeb);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @keyframes fullRotateZoom {
+      0% {
+        transform: rotateY(360deg) scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .signup-card {
+      background: linear-gradient(135deg, #f0fff0, #d4ffeb);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      width: 380px;
+      animation: fullRotateZoom 1.2s ease forwards;
+      text-align: left;
+    }
+
+    .signup-card h2 {
+      text-align: center;
+      color: #1e7e34;
+      margin-bottom: 1.5rem;
+      font-size: 24px;
+    }
+
+    .signup-card label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .signup-card input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .signup-card button {
+      width: 100%;
+      padding: 0.9rem;
+      background-color: #28a745;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-card button:hover {
+      background-color: #1e7e34;
+    }
+
+    .back-button {
+      display: block;
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #28a745;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .back-button:hover {
+      color: #1e7e34;
+    }
+
+    @media (max-width: 500px) {
+      .signup-card {
+        width: 90%;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-card">
+    <h2>Sign Up for a Diet Plan</h2>
+    <form id="signupForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="03XX-XXXXXXX" required />
+
+      <label for="plan">Select Plan</label>
+      <input type="text" id="plan" name="plan" placeholder="e.g. 1-Month, 3-Months" required />
+
+      <button type="submit">Let's Go</button>
+    </form>
+    <a href="index.html" class="back-button">⬅ BACK TO  Home</a>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Stop actual form submission
+
+      const name = document.getElementById("name").value;
+
+      alert("🎉 Thank you " + name + "! Your registration is successful.\n📅 Our team will contact you within 24 hours with your personalized diet plan.\nStay healthy with NutriZone! 🌿");
+      
+      // Optionally, you can clear the form
+      this.reset();
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriZone | Recipes</title>
+
+  <!-- Bootstrap + Font Awesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- AOS (Animate on Scroll) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #f0fff4, #e8fff1);
+      color: #333;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* ✅ FIXED RESPONSIVE NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      background-color: #e6f5ee;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1dbf73;
+      white-space: nowrap;
+    }
+
+    .navbar .logo i {
+      margin-right: 8px;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar .nav-links li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .navbar .nav-links li a:hover {
+      color: #1dbf73;
+      background-color: rgba(29, 191, 115, 0.1);
+    }
+
+    /* Mobile Menu Toggle */
+    .navbar .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 120px 20px;
+      text-align: center;
+      color: white;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('recipe.jpg') no-repeat center/cover;
+      filter: brightness(0.55);
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -50% -20%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08), transparent 60%);
+      animation: floatGlow 8s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes floatGlow {
+      from {
+        transform: translateY(-20px) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(20px) rotate(8deg);
+      }
+    }
+
+    .hero>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 780px;
+      margin: 14px auto 0;
+      opacity: 0.95;
+    }
+
+    /* Controls row */
+    .controls-wrap {
+      max-width: 1100px;
+      margin: -40px auto 0;
+      padding: 0 18px 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .controls {
+      background: #ffffff;
+      border: 1px solid #d7f5e5;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid #c7efd9;
+      background: linear-gradient(135deg, #f6fffb, #e9fff4);
+      color: #1e7e34;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: #1dbf73;
+      color: white;
+      border-color: #1dbf73;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d8e8df;
+      border-radius: 12px;
+    }
+
+    /* Grid */
+    .recipes {
+      max-width: 1200px;
+      margin: 30px auto 80px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    /* Flip Card */
+    .card-3d {
+      perspective: 1200px;
+    }
+
+    .flip {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      transform-style: preserve-3d;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .card-3d:hover .flip,
+    .card-3d.flip-now .flip {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      border: 1px solid #c2f0d4;
+    }
+
+    .front {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .front .img {
+      height: 58%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .front .content {
+      flex: 1;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-green {
+      background: #e6fff2;
+      color: #0e8b54;
+      border: 1px solid #bff0d5;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .back {
+      background: linear-gradient(135deg, #f0fff0, #d4ffeb);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back h5 {
+      padding: 14px 16px 0;
+      margin: 0;
+      color: #12683e;
+      font-weight: 800;
+    }
+
+    .ingredients {
+      padding: 6px 18px 12px;
+      overflow: auto;
+    }
+
+    .ingredients ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding: 14px 16px 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-green {
+      background: #1dbf73;
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: #16995b;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid #1dbf73;
+      color: #1dbf73;
+    }
+
+    .btn-outline:hover {
+      background: #eafff4;
+    }
+
+    /* Footer (same theme) */
+    footer {
+      background-color: #f1fdf5;
+      padding: 50px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: #333;
+    }
+
+    footer .section {
+      flex: 1;
+      margin: 20px;
+    }
+
+    footer .section h3 {
+      color: #1dbf73;
+      margin-bottom: 15px;
+    }
+
+    footer .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    footer .section ul li a {
+      text-decoration: none;
+      color: #333;
+      line-height: 2;
+    }
+
+    footer .section ul li a:hover {
+      color: #1dbf73;
+    }
+
+    footer .social i {
+      font-size: 20px;
+      margin-right: 15px;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer .social i:hover {
+      color: #1dbf73;
+    }
+
+    footer .newsletter input {
+      padding: 12px;
+      width: 70%;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    footer .newsletter button {
+      background-color: #ff9f43;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    footer .bottom {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      flex-basis: 100%;
+    }
+
+    /* Small helper for mobile flip */
+    .tap-hint {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: rgba(0, 0, 0, .5);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    @media(max-width: 991px) {
+      .tap-hint {
+        display: block;
+      }
+    }
+
+    /* ✅ RESPONSIVE NAVBAR ONLY */
+    @media (max-width: 1200px) {
+      .navbar {
+        padding: 15px 3%;
+      }
+      .navbar .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .navbar {
+        flex-direction: column;
+        padding: 15px 5%;
+      }
+      .navbar .nav-links {
+        margin: 15px 0;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        width: 100%;
+      }
+      .navbar .nav-links.active {
+        display: flex;
+      }
+      .navbar .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .navbar .logo {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ FIXED NAVBAR -->
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-seedling"></i> NutriZone</div>
+    
+    <button class="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="food.html">Regional Food</a></li>
+      <li><a href="diet.html">Diet Plan</a></li>
+      <li><a href="quiz.html">Quiz</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="plans.html">Our Plans</a></li>
+      <li><a href="sucess.html">Our Success</a></li>
+      <li><a href="food sorter challenge.html">Food Challenge</a></li>
+      <li><a href="recipe.html">recipes</a></li>
+      <li><a href="healthy life style tracker.html">healthy life style tracker</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" data-aos="zoom-in" data-aos-duration="900">
+    <h1>🍳 Healthy & Tasty Recipes</h1>
+    <p>Explore chef-crafted dishes with clean ingredients, macros, and easy steps. Flip a card to view ingredients, or
+      open the full recipe.</p>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls-wrap" data-aos="fade-up" data-aos-delay="100">
+    <div class="controls">
+      <div class="chips d-flex flex-wrap" id="chips">
+        <span class="chip active" data-filter="all">All</span>
+        <span class="chip" data-filter="breakfast">Breakfast</span>
+        <span class="chip" data-filter="lunch">Lunch</span>
+        <span class="chip" data-filter="dinner">Dinner</span>
+        <span class="chip" data-filter="snack">Snacks</span>
+        <span class="chip" data-filter="drink">Drinks</span>
+        <span class="chip" data-filter="pakistani">Pakistani</span>
+        <span class="chip" data-filter="vegetarian">Vegetarian</span>
+      </div>
+      <div class="search ml-auto">
+        <input type="text" id="searchInput" placeholder="Search recipes (e.g. oats, chicken, smoothie)..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipes Grid -->
+  <section class="recipes" id="recipes">
+    <!-- Card 1 -->
+    <article class="card-3d" data-category="breakfast vegetarian" data-title="overnight oats" data-aos="fade-up">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('oats.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Overnight Oats</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 320 kcal</span>
+            </div>
+            <small class="text-muted">Creamy oats with chia, topped with fruits.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Rolled oats – 1/2 cup</li>
+              <li>Milk/Almond milk – 3/4 cup</li>
+              <li>Chia seeds – 1 tbsp</li>
+              <li>Honey – 1 tsp</li>
+              <li>Banana or berries – 1/2 cup</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalOats">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Overnight Oats">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card-3d" data-category="lunch pakistani" data-title="daal chawal" data-aos="fade-up"
+      data-aos-delay="50">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('dalchawal.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Daal Chawal</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 410 kcal</span>
+            </div>
+            <small class="text-muted">Comforting lentils with steamed rice.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Masoor daal – 1/2 cup</li>
+              <li>Rice – 3/4 cup</li>
+              <li>Onion, tomato, green chili</li>
+              <li>Turmeric, cumin, salt to taste</li>
+              <li>Ghee/oil – 1 tbsp</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalDaal">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Daal Chawal">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card-3d" data-category="dinner vegetarian" data-title="grilled paneer" data-aos="fade-up"
+      data-aos-delay="100">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('panner.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Grilled Paneer Bowl</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 450 kcal</span>
+            </div>
+            <small class="text-muted">Crisp veggies, herbed paneer & brown rice.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Paneer – 150g (cubed)</li>
+              <li>Bell peppers, onions – 1 cup</li>
+              <li>Brown rice – 1/2 cup cooked</li>
+              <li>Olive oil – 1 tbsp, Lemon – 1 tbsp</li>
+              <li>Salt, pepper, paprika</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalPaneer">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Grilled Paneer Bowl">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="card-3d" data-category="snack vegetarian" data-title="hummus" data-aos="fade-up"
+      data-aos-delay="150">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('hummus.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Hummus & Veg Sticks</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 280 kcal</span>
+            </div>
+            <small class="text-muted">Silky chickpea dip with carrots & cucumbers.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Chickpeas (boiled) – 1 cup</li>
+              <li>Tahini – 1 tbsp, Garlic – 1 clove</li>
+              <li>Lemon juice – 1 tbsp, Olive oil – 1 tbsp</li>
+              <li>Salt, cumin, paprika</li>
+              <li>Carrot & cucumber sticks</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalHummus">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Hummus & Veg Sticks">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="card-3d" data-category="drink vegetarian" data-title="green smoothie" data-aos="fade-up"
+      data-aos-delay="200">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('greensmothhie.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Green Smoothie</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 210 kcal</span>
+            </div>
+            <small class="text-muted">Spinach, banana, yogurt & seeds blend.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Spinach – 1 cup</li>
+              <li>Banana – 1 small</li>
+              <li>Greek yogurt – 1/2 cup</li>
+              <li>Chia/Flax seeds – 1 tbsp</li>
+              <li>Water/Milk – 3/4 cup</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalSmoothie">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Green Smoothie">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="card-3d" data-category="dinner pakistani" data-title="chicken karahi" data-aos="fade-up"
+      data-aos-delay="250">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('chickenkarahi.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Chicken Karahi (Lite)</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 520 kcal</span>
+            </div>
+            <small class="text-muted">Low-oil spicy tomato base with tender chicken.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Chicken – 500g</li>
+              <li>Tomatoes – 3, green chilies – 2</li>
+              <li>Ginger garlic paste – 1 tbsp</li>
+              <li>Oil – 1.5 tbsp, Karahi masala</li>
+              <li>Salt, pepper, fresh coriander</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalKarahi">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Chicken Karahi (Lite)">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 7 -->
+    <article class="card-3d" data-category="lunch vegetarian" data-title="quinoa salad" data-aos="fade-up"
+      data-aos-delay="300">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('slaed.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Quinoa Power Salad</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 390 kcal</span>
+            </div>
+            <small class="text-muted">Fresh crunch with lemon-herb dressing.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Cooked quinoa – 1 cup</li>
+              <li>Cucumber, cherry tomatoes – 1 cup</li>
+              <li>Feta (optional) – 1/4 cup</li>
+              <li>Olive oil – 1 tbsp, Lemon – 1 tbsp</li>
+              <li>Mint, salt, pepper</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalQuinoa">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Quinoa Power Salad">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 8 -->
+    <article class="card-3d" data-category="breakfast pakistani" data-title="desi omelette" data-aos="fade-up"
+      data-aos-delay="350">
+      <div class="flip">
+        <div class="face front">
+          <span class="tap-hint">Tap to flip</span>
+          <div class="img" style="background-image:url('omelate.jpg')"></div>
+          <div class="content">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="m-0">Desi Omelette</h5>
+              <span class="badge-green"><i class="fa-solid fa-fire"></i> 330 kcal</span>
+            </div>
+            <small class="text-muted">Eggs with onion, tomato, chili & coriander.</small>
+          </div>
+        </div>
+        <div class="face back">
+          <h5>Ingredients</h5>
+          <div class="ingredients">
+            <ul>
+              <li>Eggs – 2</li>
+              <li>Onion & tomato (finely chopped)</li>
+              <li>Green chili, coriander</li>
+              <li>Salt, black pepper</li>
+              <li>1 tsp oil/ghee for pan</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-pill btn-green" data-toggle="modal" data-target="#modalOmelette">View Recipe</button>
+            <button class="btn-pill btn-outline save-btn" data-name="Desi Omelette">Save</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Modals (Bootstrap) -->
+  <div class="modal fade" id="modalOats" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Overnight Oats – Method</h5><button type="button" class="close" data-dismiss="modal"
+            aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Combine oats, milk, chia & honey in a jar.</li>
+            <li>Stir well, cover and refrigerate overnight.</li>
+            <li>Top with banana/berries before serving.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalDaal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Daal Chawal – Method</h5><button type="button" class="close" data-dismiss="modal"
+            aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Boil lentils with turmeric & salt.</li>
+            <li>Prepare tarka with onions, tomatoes & spices.</li>
+            <li>Mix with daal; serve with steamed rice.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalPaneer" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Grilled Paneer Bowl – Method</h5><button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Marinate paneer with oil, lemon & spices for 15 mins.</li>
+            <li>Grill with veggies until charred.</li>
+            <li>Serve over warm brown rice; garnish with mint.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalHummus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Hummus & Veg Sticks – Method</h5><button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Blend chickpeas with tahini, lemon, garlic & oil.</li>
+            <li>Season and blend until silky.</li>
+            <li>Serve with fresh carrot & cucumber sticks.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalSmoothie" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Green Smoothie – Method</h5><button type="button" class="close" data-dismiss="modal"
+            aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Add all ingredients to a blender.</li>
+            <li>Blend until smooth; adjust liquid.</li>
+            <li>Serve chilled; top with seeds.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalKarahi" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Chicken Karahi (Lite) – Method</h5><button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Sauté ginger-garlic in oil; add chicken and sear.</li>
+            <li>Add tomatoes & spices; cook till oil separates.</li>
+            <li>Finish with green chilies & coriander.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalQuinoa" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Quinoa Power Salad – Method</h5><button type="button" class="close"
+            data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Toss cooked quinoa with chopped veggies.</li>
+            <li>Whisk olive oil, lemon, salt & pepper.</li>
+            <li>Mix dressing in; add mint and feta.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalOmelette" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Desi Omelette – Method</h5><button type="button" class="close" data-dismiss="modal"
+            aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Beat eggs with salt & pepper.</li>
+            <li>Mix in chopped onion, tomato, chili & coriander.</li>
+            <li>Cook on a lightly oiled pan; fold & serve.</li>
+          </ol>
+        </div>
+        <div class="modal-footer"><button class="btn btn-success" data-dismiss="modal">Done</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="section">
+      <h3>NutriZone</h3>
+      <p>Helping you achieve a healthier lifestyle through personalized nutrition guidance.</p>
+      <a href="#" style="color:#1dbf73; font-weight:500;">Learn More →</a>
+    </div>
+
+    <div class="section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="food.html">Regional Food</a></li>
+        <li><a href="diet.html">Diet Plan</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="bmi.html">BMI</a></li>
+        <li><a href="plans.html">Our Plans</a></li>
+        <li><a href="sucess.html">Our Success</a></li>
+        <li><a href="food sorter challenge.html">Food Challenge</a></li>
+        <li><a href="recipe.html">recipes</a></li>
+        <li><a href="healthy life style tracker.html">healthy life style tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact Info</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@nutrizone.com">info@nutrizone.com</a></p>
+    </div>
+
+    <div class="section newsletter">
+      <h3>Newsletter</h3>
+      <form>
+        <input type="email" placeholder="Email Address" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+      </form>
+      <div class="social" style="margin-top:20px;">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="bottom">
+      &copy; 2025 NutriZone | All Rights Reserved | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a>
+    </div>
+  </footer>
+
+  <!-- JS: jQuery + Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ once: true });
+  </script>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Filtering by chips
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card-3d');
+    const searchInput = document.getElementById('searchInput');
+
+    function applyFilters() {
+      const active = document.querySelector('.chip.active')?.dataset.filter || 'all';
+      const q = (searchInput.value || '').toLowerCase();
+
+      cards.forEach(card => {
+        const cats = card.getAttribute('data-category');
+        const title = card.getAttribute('data-title');
+        const matchCategory = (active === 'all') || cats.includes(active);
+        const matchText = !q || title.includes(q);
+        const visible = matchCategory && matchText;
+        card.style.display = visible ? 'block' : 'none';
+      });
+    }
+
+    chips.forEach(c => {
+      c.addEventListener('click', () => {
+        chips.forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        applyFilters();
+      })
+    });
+    searchInput.addEventListener('input', applyFilters);
+
+    // Mobile: tap to flip
+    document.querySelectorAll('.card-3d').forEach(card => {
+      card.addEventListener('click', function (e) {
+        // prevent when clicking buttons
+        if (e.target.closest('button')) return;
+        this.classList.toggle('flip-now');
+      })
+    });
+
+    // Save button (localStorage wishlist)
+    const SAVED_KEY = 'nutrizone_saved_recipes';
+    function getSaved() { try { return JSON.parse(localStorage.getItem(SAVED_KEY)) || [] } catch { return [] } }
+    function setSaved(list) { try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { } }
+
+    document.querySelectorAll('.save-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const list = getSaved();
+        if (!list.includes(name)) list.push(name);
+        setSaved(list);
+        btn.textContent = 'Saved';
+        btn.classList.add('disabled');
+      })
+    });
+  </script>
+
+  <!-- Tidio (optional) -->
+  <script src="//code.tidio.co/p5vjutwpv9xxkemv3mtacgjc3aldjbcu.js" async></script>
+</body>
+
+</html>
